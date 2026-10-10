@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only the printable area */
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+
+  /* Position the printable area at the top left */
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide the print/close buttons during printing */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure background is white and text is black */
+  body {
+    background-color: #fff8ee !important;
+    color: black !important;
+  }
+
+  /* Remove any fixed positioning that might break page breaks */
+  .fixed {
+    position: relative !important;
+  }
+
+  /* Hide sidebar and other UI elements */
+  aside, nav, header, .md\:ml-64 {
+    display: none !important;
+  }
+}
